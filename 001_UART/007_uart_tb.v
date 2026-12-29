@@ -35,8 +35,9 @@ initial begin
 	data("F");
 	data("U");
 	data("L");
-	data("L");
-	#1000;
+	wait(tx_busy == 0);
+	wait(rx_done == 1);
+	#1500;
 	$finish;
 end
 always @(posedge clk)begin

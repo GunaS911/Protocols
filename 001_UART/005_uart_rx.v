@@ -47,6 +47,7 @@ always @(posedge clk or negedge rst)begin
 				if (sample == bit_period -1)begin
 					sample <= 0;
 					data_reg <= {rx_data_in , data_reg[7:1]};
+					rx_data <= data_reg;
 					if(bit_count == 7)begin
 						bit_count <= 0;
 						state <= STOP;
