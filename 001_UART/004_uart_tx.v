@@ -30,11 +30,11 @@ always @(posedge clk or negedge rst)begin
 			bit_count <= 0;
 			load_piso <= 1;
 		end
-		else if(tx_start && baud_tick) begin
+		else if(tx_busy && baud_tick) begin
 			shift_piso <= 1;
 			bit_count <= bit_count + 1;
 			if (bit_count == 9)begin
-				tx_busy = 0;
+				tx_busy <= 0;
 			end
 		end
 	end
